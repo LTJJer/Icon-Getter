@@ -13,5 +13,5 @@
 
 namespace IconGetterLib
 {
-QPixmap ICON_GETTER_LIB_EXPORT getIcon(QString path, bool shouldAnalyseLink = true, bool shouldAnalyseSteamUrl = true, int svgSize = 256);
+QPixmap ICON_GETTER_LIB_EXPORT getIcon(QString path, std::function<bool ()> shouldAnalyseLink = [](){ return true; }, std::function<bool ()> shouldAnalyseSteamUrl = [](){ return true; }, int svgSize = 256);
 }

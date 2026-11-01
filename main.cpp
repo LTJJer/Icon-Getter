@@ -1,4 +1,4 @@
-#include "Libs/Icon Getter Lib/icongetterlib.hpp"
+#include "Libs/Icon Getter Lib/icongetterlib3.hpp"
 
 #include <QApplication>
 #include <QFileIconProvider>
@@ -25,6 +25,8 @@
 
 int main(int argc, char *argv[])
 {
+    QApplication::setStyle("fusion");
+
     if (argc < 2) return 0;
 
     QApplication app(argc, argv);
@@ -48,7 +50,17 @@ int main(int argc, char *argv[])
 
     for (const QString &path : args.mid(1))
     {
-        IconGetterLib::getIcon(path).save(QDir(outputDir).filePath(QFileInfo(path).completeBaseName()) + ".png", "PNG");
+        IconGetterLib::getIcon(path,
+                               [&path]()
+                               {
+                                   return QMessageBox::question(nullptr, "Icon Getter", path + "\n识别为快捷方式，是否解析此快捷方式？") == QMessageBox::Yes;
+                               }
+                               ,
+                               [&path]()
+                               {
+                                   return QMessageBox::question(nullptr, "Icon Getter", path + "\n识别为 SteamURL，是否解析此 URL 指向的图标？") == QMessageBox::Yes;
+                               }
+                               ).save(QDir(outputDir).filePath(QFileInfo(path).completeBaseName()) + ".png", "PNG");
     }
 
     return 0;

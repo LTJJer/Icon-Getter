@@ -1,1 +1,1 @@
-copy "E:\Qt\Project\IconGetter\Libs\Icon Getter Lib\Icon Getter Lib1.dll" "%~1\Icon Getter Lib1.dll"
+copy "E:\Qt\Project\IconGetter\Libs\Icon Getter Lib\Icon Getter Lib3.dll" "%~1\Icon Getter Lib3.dll"
